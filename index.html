@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional currency converter with live exchange rates and conversion history">
+    <title>Currency Converter - Live Exchange Rates</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">💱 Currency Converter</h1>
+            <p class="subtitle">Convert currencies with live exchange rates</p>
+        </header>
+
+        <!-- Converter Card -->
+        <div class="converter-card">
+            <!-- Amount Input -->
+            <div class="input-group">
+                <label for="amount" class="label">Amount</label>
+                <input 
+                    type="number" 
+                    id="amount" 
+                    class="amount-input" 
+                    placeholder="Enter amount" 
+                    value="1"
+                    min="0"
+                    step="0.01"
+                >
+            </div>
+
+            <!-- From Currency -->
+            <div class="currency-group">
+                <label for="fromCurrency" class="label">From</label>
+                <div class="dropdown-wrapper">
+                    <div class="selected-currency" id="fromSelected" tabindex="0" role="button" aria-haspopup="listbox">
+                        <span class="loading-text">Loading currencies...</span>
+                    </div>
+                    <div class="dropdown-menu" id="fromDropdown" role="listbox">
+                        <input 
+                            type="text" 
+                            class="search-input" 
+                            id="fromSearch" 
+                            placeholder="Search currency..."
+                            autocomplete="off"
+                        >
+                        <div class="dropdown-list" id="fromList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Swap Button -->
+            <div class="swap-container">
+                <button class="swap-btn" id="swapBtn" title="Swap currencies" aria-label="Swap currencies">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 16V4M7 4L3 8M7 4L11 8"></path>
+                        <path d="M17 8V20M17 20L21 16M17 20L13 16"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- To Currency -->
+            <div class="currency-group">
+                <label for="toCurrency" class="label">To</label>
+                <div class="dropdown-wrapper">
+                    <div class="selected-currency" id="toSelected" tabindex="0" role="button" aria-haspopup="listbox">
+                        <span class="loading-text">Loading currencies...</span>
+                    </div>
+                    <div class="dropdown-menu" id="toDropdown" role="listbox">
+                        <input 
+                            type="text" 
+                            class="search-input" 
+                            id="toSearch" 
+                            placeholder="Search currency..."
+                            autocomplete="off"
+                        >
+                        <div class="dropdown-list" id="toList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Convert Button -->
+            <button class="convert-btn" id="convertBtn">
+                <span class="btn-text">Convert</span>
+                <span class="btn-loader" style="display: none;">
+                    <svg class="spinner" width="20" height="20" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="3" opacity="0.25"></circle>
+                        <path fill="currentColor" d="M12 2a10 10 0 0 1 10 10h-3a7 7 0 0 0-7-7V2z" opacity="0.75"></path>
+                    </svg>
+                    Converting...
+                </span>
+            </button>
+
+            <!-- Result Display -->
+            <div class="result-container" id="resultContainer" style="display: none;">
+                <div class="result-content">
+                    <div class="result-amount" id="resultAmount">0.00</div>
+                    <div class="result-rate" id="resultRate">1 USD = 0.00 EUR</div>
+                    <button class="copy-btn" id="copyBtn" title="Copy result">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+            </div>
+
+            <!-- Error Display -->
+            <div class="error-container" id="errorContainer" style="display: none;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span id="errorMessage">An error occurred</span>
+            </div>
+        </div>
+
+        <!-- Conversion History -->
+        <div class="history-card" id="historyCard" style="display: none;">
+            <div class="history-header">
+                <h2 class="history-title">Conversion History</h2>
+                <button class="clear-history-btn" id="clearHistoryBtn" title="Clear history">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                    Clear
+                </button>
+            </div>
+            <div class="history-list" id="historyList"></div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Exchange rates provided by <a href="https://www.frankfurter.app/" target="_blank" rel="noopener">Frankfurter API</a></p>
+            <p class="footer-note">Rates are updated regularly. For informational purposes only.</p>
+        </footer>
+    </div>
+
+    <script src="index.js"></script>
+    <script src="country.js"></script>
+</body>
+</html>
